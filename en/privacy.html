@@ -31,7 +31,7 @@
 <main>
   <div class="wrap prose">
     <h1>Privacy Policy</h1>
-    <p class="updated">Last updated: 3 November 2026</p>
+    <p class="updated">Last updated: 30 November 2026</p>
 
     <div class="toc">
       <p><strong>In short.</strong> Without an account, your medicines go nowhere: they stay on your phone. An account is optional and only needed for sync and backup; then the data is stored on a server in the EU. There are no ads, analytics or trackers, and we do not sell data.</p>
@@ -62,12 +62,13 @@
     <p>The app works without an account. In that case everything you enter is stored only on your phone and is not sent anywhere:</p>
     <ul>
       <li>medicines: name, strength, expiry date, batch, registration number, manufacturer, notes, stock;</li>
-      <li>cabinets, dosing schedules and dose history;</li>
+      <li>cabinets, the people you keep schedules for (name and icon), dosing schedules, dose history and the shopping list;</li>
       <li>photos of packages.</li>
     </ul>
     <p><strong>The package scanner</strong> reads text from the photo on the phone itself (using iOS). The photo is never sent to our server, even with an account.</p>
     <p><strong>Face ID / Touch ID</strong> is checked by iOS; we receive no biometric data.</p>
     <p>To suggest names, check batches and show leaflets, the app downloads public reference data from our server: the medicine catalogue, the list of banned batches and patient leaflets. These requests do not carry the contents of your cabinet, and matching your batches against banned ones happens on the phone. But if you are signed in, the requests carry your session token, so the server can see which account asked, for example, for a leaflet or what was searched in the catalogue. We keep no history of such requests beyond the technical logs.</p>
+    <p><strong>App updates.</strong> On launch, the app checks Expo’s servers for an update (see section 6). That request carries the app version and a random installation identifier, nothing from your cabinet.</p>
 
     <h2 id="account">3. Account and sync</h2>
     <p>An account is only needed if you want to keep a backup, move your data to a new phone or use the app on several devices. For free, an account is open on one device; several devices at once come with the Moi Liki+ subscription. You sign in with Apple, Google or a one-time code sent by email. <strong>There are no passwords.</strong></p>
@@ -79,7 +80,9 @@
       <li>for email sign-in, a <strong>hash of the one-time code</strong> (never the code itself), valid for 10 minutes;</li>
       <li>session tokens that keep you signed in on this device.</li>
     </ul>
-    <p>Synced to the server: medicines (without photos), cabinets, dosing schedules and dose history. We also store when you gave consent to the processing of health data and which version of the text you agreed to.</p>
+    <p>Synced to the server: medicines (without photos), cabinets, the people you keep schedules for (name and icon), dosing schedules, dose history and the items you removed from the shopping list. We also store when you gave consent to the processing of health data and which version of the text you agreed to.</p>
+    <p><strong>Moi Liki+ subscription.</strong> Payment is handled by Apple through the App Store; we never see your payment details. RevenueCat tells us the subscription status (see section 6); we store the date the subscription runs until and the plan. RevenueCat knows your account only by a random identifier, without your email or any medicine data. The app contacts RevenueCat when you open the Moi Liki+ screen, buy or restore a subscription. For a family, we store who its members are, who the organiser is and when you agreed to join; invitation codes are stored only as a hash.</p>
+    <p><strong>Emails.</strong> If you turn on emails in settings, we send a monthly summary of expiry dates and a warning when a batch of your medicine has been banned. These emails contain medicine names, strengths, expiry dates, batches and order numbers. We store that emails are on and which emails were already sent, so as not to repeat them. The “Hide medicine names” switch applies to notifications on the phone, not to emails. You can turn emails off in settings or with the “Unsubscribe” link in every email.</p>
     <p>The server also keeps technical logs (IP address, time and path of the request, and for the sign-in email, the email address) to protect against abuse and investigate errors. These logs are kept for a short time and are not linked to the contents of your cabinet.</p>
 
     <h2 id="health">4. Health data</h2>
@@ -92,7 +95,9 @@
       <li><strong>The app on your phone</strong>: this data never reaches us.</li>
       <li><strong>Sync and backup</strong>: based on your explicit consent, given with the checkbox on the sign-in screen (GDPR Art. 6(1)(a) and 9(2)(a); Article 7 of the Ukrainian Law on Personal Data Protection). Sync starts only after you sign in.</li>
       <li><strong>Sign-in code email</strong>: so that you can sign in (performance of a contract, GDPR Art. 6(1)(b)).</li>
-      <li><strong>Technical logs</strong>: protecting the service from abuse (legitimate interest, GDPR Art. 6(1)(f)).</li>
+      <li><strong>Moi Liki+ subscription and family</strong>: to provide what you paid for (performance of a contract, GDPR Art. 6(1)(b)); a family’s shared medicines, based on your separate consent when joining (GDPR Art. 6(1)(a) and 9(2)(a)).</li>
+      <li><strong>Emails</strong>: based on your consent, given by turning them on (GDPR Art. 6(1)(a) and 9(2)(a)). To withdraw it, turn emails off or unsubscribe.</li>
+      <li><strong>Technical logs and update checks</strong>: protecting the service from abuse and delivering fixes (legitimate interest, GDPR Art. 6(1)(f)).</li>
     </ul>
 
     <h2 id="processors">6. Who else processes data</h2>
@@ -101,8 +106,11 @@
       <thead><tr><th>Provider</th><th>Purpose</th><th>Data</th></tr></thead>
       <tbody>
         <tr><td>Railway</td><td>server and database (EU, the Netherlands)</td><td>everything synced with an account</td></tr>
-        <tr><td>Resend</td><td>sending the sign-in code email</td><td>email address and the email itself</td></tr>
+        <tr><td>Resend</td><td>sending emails: the sign-in code and, if you turned emails on, the expiry summary and banned-batch warnings</td><td>email address and the email itself (the summary and warnings contain medicine names, strengths, expiry dates, batches)</td></tr>
         <tr><td>Apple, Google</td><td>sign-in with your Apple or Google account</td><td>identifier and email shared by the provider</td></tr>
+        <tr><td>Apple</td><td>payment for Moi Liki+ in the App Store</td><td>payment details stay with Apple; we receive only the subscription status</td></tr>
+        <tr><td>RevenueCat</td><td>managing the Moi Liki+ subscription: verifies App Store purchases and tells our server the subscription status</td><td>random account identifier, purchase history, iOS and app versions, App Store country, IP address</td></tr>
+        <tr><td>Expo (650 Industries)</td><td>delivering app updates</td><td>app version, random installation identifier, IP address</td></tr>
         <tr><td>GitHub (Microsoft)</td><td>storing encrypted backups</td><td>ciphertext only: GitHub cannot read it</td></tr>
       </tbody>
     </table>
@@ -111,7 +119,7 @@
     <p>We may disclose data where the law requires it, for example under a court order.</p>
 
     <h2 id="where">7. Where data is stored</h2>
-    <p>The main database is on a server in the EU (Amsterdam, the Netherlands). Resend, GitHub, Apple and Google are US companies, so some data may be processed outside the EU (backups reach GitHub only encrypted, and only the developer holds the key); such transfers rely on the EU–US Data Privacy Framework or the European Commission’s standard contractual clauses, depending on the provider.</p>
+    <p>The main database is on a server in the EU (Amsterdam, the Netherlands). Resend, RevenueCat, Expo, GitHub, Apple and Google are US companies, so some data may be processed outside the EU (backups reach GitHub only encrypted, and only the developer holds the key); such transfers rely on the EU–US Data Privacy Framework or the European Commission’s standard contractual clauses, depending on the provider.</p>
 
     <h2 id="permissions">8. Phone permissions</h2>
     <ul>
@@ -125,12 +133,14 @@
     <ul>
       <li><strong>On your phone</strong>: until you delete it, sign out or delete the app. Signing out erases the data from the phone; synced data comes back when you sign in again, package photos do not, because they are stored only on the phone.</li>
       <li><strong>On the server</strong>: as long as your account exists.</li>
+      <li><strong>At RevenueCat</strong>: purchase history under a random account identifier; we delete it on request (see section 10).</li>
       <li><strong>Sign-in codes</strong>: valid for 10 minutes; used and expired codes are removed from the database from time to time.</li>
       <li><strong>Backups</strong>: 30 days; after you delete your account, your data disappears from them within 30 days.</li>
     </ul>
 
     <h2 id="delete">10. Deletion</h2>
-    <p>You can delete your account in the app: <strong>Profile → Delete account</strong> (Профіль → Видалити акаунт). The server immediately deletes your email, linked Apple and Google sign-ins, and all synced medicines, cabinets, schedules and dose history; we also ask Apple to revoke the app’s access to your Apple ID. The data on that phone is erased too. To delete your account without the app, see <a href="/en/delete-account">Delete your account</a>.</p>
+    <p>You can delete your account in the app: <strong>Profile → Delete account</strong> (Профіль → Видалити акаунт). The server immediately deletes your email, linked Apple and Google sign-ins, all synced medicines (except those you merged into a family kit, which stay with that family), cabinets, people, schedules and dose history, the subscription status, your family membership and email settings; we also ask Apple to revoke the app’s access to your Apple ID. The data on that phone is erased too. To delete your account without the app, see <a href="/en/delete-account">Delete your account</a>.</p>
+    <p><strong>Deleting your account does not cancel your Moi Liki+ subscription.</strong> Cancel it in iPhone Settings (your name → Subscriptions), otherwise Apple will keep charging you. We will delete your purchase history at RevenueCat (no email, no medicine data) on request to <a href="mailto:privacy@moiliki.app">privacy@moiliki.app</a>.</p>
     <p>Without an account, all data is on the phone only, and deleting the app removes it.</p>
 
     <h2 id="rights">11. Your rights</h2>
@@ -143,7 +153,7 @@
     <h2 id="security">13. Security</h2>
     <ul>
       <li>All connections to the server are encrypted (HTTPS).</li>
-      <li>Sign-in codes are stored only as a hash.</li>
+      <li>Sign-in codes and family invitation codes are stored only as a hash.</li>
       <li>Session tokens are kept in the phone’s secure storage (Keychain).</li>
       <li>Only the developer has access to the database; Railway stores it.</li>
       <li>Backups are encrypted (age) before they are uploaded to GitHub; only the developer holds the key to decrypt them.</li>
