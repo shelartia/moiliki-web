@@ -46,15 +46,9 @@ png('og-image.png', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height
   <text x="474" y="510" font-family="Onest" font-weight="800" font-size="32" fill="${INK}">moiliki.app</text>
 </svg>`);
 
-// Cabinet screenshot: header, the list and the tab bar, without the notifications banner between them.
-// Source rows (px of the 1170×2532 screenshot): header 0–470, list 873–1160, tab bar 2279–2532.
+// Cabinet screenshot: the whole capture, scaled down. Take it without banners or a search query.
 const shot = `data:image/png;base64,${readFileSync(screenshot).toString('base64')}`;
-const piece = (y0, y1, at, id) => `<clipPath id="${id}"><rect x="0" y="${at}" width="1170" height="${y1 - y0}"/></clipPath>
-  <image href="${shot}" x="0" y="${at - y0}" width="1170" height="2532" clip-path="url(#${id})"/>`;
 mkdirSync(join(OUT, 'screens'), { recursive: true });
 png('screens/cabinet.png', `<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="2532" viewBox="0 0 1170 2532">
-  <rect width="1170" height="2532" fill="${PAPER}"/>
-  ${piece(0, 470, 0, 'a')}
-  ${piece(873, 1160, 500, 'b')}
-  ${piece(2279, 2532, 2279, 'c')}
+  <image href="${shot}" x="0" y="0" width="1170" height="2532"/>
 </svg>`, { fitTo: { mode: 'width', value: 600 } });
