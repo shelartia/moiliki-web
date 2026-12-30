@@ -14,6 +14,7 @@ const EXTERNAL_LINKS = [
   'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/',
   'https://reportaproblem.apple.com/',
   'https://www.drlz.com.ua/',
+  'https://nszu.gov.ua/',
   'https://ombudsman.gov.ua/',
 ];
 

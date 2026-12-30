@@ -126,6 +126,7 @@ section { padding: 56px 0 0; }
 .band { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .band h2 { margin-bottom: 6px; }
 .band p { margin: 0; color: var(--muted); }
+.after { margin: 16px 0 0; color: var(--muted); }
 .attribution { font-size: 14px; color: var(--muted); }
 
 /* Long-form pages */
